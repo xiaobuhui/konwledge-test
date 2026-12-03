@@ -9,10 +9,12 @@ from typing import Set, Optional
 import os
 from dotenv import load_dotenv
 
+# 专门用来读取.env配置的
 load_dotenv()
 
 
 @dataclass
+# 相当于Java的@Data注解，用于自动生成初始化，打印和对比方法等
 class ImportConfig:
     """导入流程配置"""
 
@@ -84,7 +86,7 @@ class ImportConfig:
     # ==================== 速率限制 ====================
     requests_per_minute: int = 15  # 图片总结 API 速率限制
 
-    @classmethod
+    @classmethod #加了这个注解就不用new对象就可以直接用类名来调用这个方法了
     def from_env(cls) -> "ImportConfig":
         """从环境变量加载配置"""
         return cls()
@@ -95,7 +97,9 @@ class ImportConfig:
         return base_protocol + f"{self.minio_endpoint}"
 
 
-# ==================== 全局单例 ====================
+# ==================== 全局单例 ====================，
+# 每次用一个，不是都new，减少空间浪费并且保证都是用的同一份.env
+#Optional[X] ≈ Java的Optional<X>（泛型），意思是"这个值要么是 X，要么是空（None/null）"。
 _config: Optional[ImportConfig] = None
 
 
