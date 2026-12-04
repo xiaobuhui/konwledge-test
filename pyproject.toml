@@ -4,7 +4,16 @@ version = "0.1.0"
 description = "基于 LangGraph 的知识库问答 Agent 练习项目"
 requires-python = ">=3.11"
 dependencies = [
+    "colorlog>=6.12.0",
     "fastapi>=0.165.0",
+    "grandalf>=0.8",
+    "langchain>=1.5.2",
+    "langchain-openai>=1.8.5",
+    "langchain-text-splitters>=1.2.0",
+    "langgraph>=1.2.25",
+    "minio>=7.2.20",
+    "numpy>=2.4.6",
+    "pymongo>=4.20.2",
     "python-dotenv>=1.2.4",
     "uvicorn[standard]>=0.54.0",
 ]
