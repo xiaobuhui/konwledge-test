@@ -139,8 +139,8 @@ if __name__ == "__main__":
         print(f"state: {event}")
 
     # 方式2：非流式执行
-    # final_state = workflow.run(init_state, stream=False)
-    # print(json.dumps(final_state, ensure_ascii=False, indent=4))
+    final_state = workflow.run(init_state, stream=False)
+    print(json.dumps(final_state, ensure_ascii=False, indent=4))
 
     # 打印编译后的图结构
     workflow.graph.get_graph().print_ascii()
