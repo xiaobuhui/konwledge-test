@@ -55,5 +55,6 @@ class NodeEntry(BaseNode):
 
         # 4. 获取上传文件的标题，更新到state中
         state["file_title"] = import_file_path_obj.stem
-
+        #测试用的
+        state["file_dir"] = r"F:\H3C.pdf"
         return state
