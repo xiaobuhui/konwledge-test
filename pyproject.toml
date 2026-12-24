@@ -13,6 +13,7 @@ dependencies = [
     "langgraph>=1.2.25",
     "minio>=7.2.20",
     "numpy>=2.4.6",
+    "pymilvus>=3.0.7",
     "pymongo>=4.20.2",
     "python-dotenv>=1.2.4",
     "uvicorn[standard]>=0.54.0",
